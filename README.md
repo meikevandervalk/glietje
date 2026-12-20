@@ -18,4 +18,4 @@ Then open http://localhost:8000.
 
 ## Updating
 
-When you change a file, bump `CACHE` in `sw.js` (e.g. `glietje-v2`) so installed copies update.
+The service worker is network-first, so updates show up as soon as the phone is online. Bump `CACHE` in `sw.js` when you add or rename files.
