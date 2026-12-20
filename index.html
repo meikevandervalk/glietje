@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GLIetje</title>
+  <meta name="theme-color" content="#2f7d5b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>GLIetje</h1>
+    <button id="btn-settings" class="icon" aria-label="Settings">⚙︎</button>
+  </header>
+
+  <main>
+    <!-- List view -->
+    <section id="view-list">
+      <div id="summary" class="card"></div>
+      <ul id="entries"></ul>
+      <p id="empty" class="muted">No measurements yet. Tap + to add one.</p>
+    </section>
+
+    <!-- Form view -->
+    <section id="view-form" hidden>
+      <form id="entry-form" class="card">
+        <h2 id="form-title">New measurement</h2>
+        <label>Date <input type="date" name="date" required></label>
+        <label>Weight (kg) <input type="number" name="weight" step="0.1" min="20" max="400" inputmode="decimal"></label>
+        <label>Waist (cm) <input type="number" name="waist" step="0.5" min="30" max="250" inputmode="decimal"></label>
+        <div class="row">
+          <label>Blood pressure sys <input type="number" name="bpSys" min="50" max="260" inputmode="numeric"></label>
+          <label>dia <input type="number" name="bpDia" min="30" max="160" inputmode="numeric"></label>
+        </div>
+        <label>Exercise (min/week) <input type="number" name="exercise" min="0" max="5000" inputmode="numeric"></label>
+        <label>Notes <textarea name="notes" rows="3"></textarea></label>
+        <div class="actions">
+          <button type="button" id="btn-delete" class="danger" hidden>Delete</button>
+          <span class="spacer"></span>
+          <button type="button" id="btn-cancel">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Settings view -->
+    <section id="view-settings" hidden>
+      <div class="card">
+        <h2>Settings</h2>
+        <label>Height (cm), used for BMI <input type="number" id="height" min="100" max="250" inputmode="numeric"></label>
+        <h3>Data</h3>
+        <p class="muted">Your data is stored only on this device.</p>
+        <div class="actions wrap">
+          <button id="btn-export-csv">Export CSV</button>
+          <button id="btn-export-json">Backup (JSON)</button>
+          <label class="button">Restore backup<input type="file" id="file-import" accept="application/json" hidden></label>
+        </div>
+        <div class="actions"><span class="spacer"></span><button id="btn-settings-done" class="primary">Done</button></div>
+      </div>
+    </section>
+  </main>
+
+  <button id="btn-add" class="fab" aria-label="Add measurement">+</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
