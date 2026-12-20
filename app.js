@@ -35,20 +35,23 @@ function render() {
   ul.innerHTML = '';
   $('#empty').hidden = entries.length > 0;
 
-  for (const e of entries) {
+  entries.forEach((e, i) => {
     const li = document.createElement('li');
+    // Cat mood: happy when weight went down since the previous measurement.
+    const prev = entries.slice(i + 1).find(x => x.weight);
+    const mood = e.weight && prev ? (e.weight < prev.weight ? 'happy' : e.weight > prev.weight ? 'sleepy' : 'neutral') : 'neutral';
     const parts = [];
     if (e.weight) parts.push(`${e.weight} kg`);
     const b = bmi(e.weight); if (b) parts.push(`BMI ${b.toFixed(1)}`);
     if (e.waist) parts.push(`waist ${e.waist} cm`);
     if (e.bpSys && e.bpDia) parts.push(`BP ${e.bpSys}/${e.bpDia}`);
     if (e.exercise) parts.push(`${e.exercise} min/wk`);
-    li.innerHTML = `<div class="date"></div><div class="vals"></div>`;
+    li.innerHTML = `<div class="cat">${catSvg(e.id, mood)}</div><div class="text"><div class="date"></div><div class="vals"></div></div>`;
     li.querySelector('.date').textContent = fmtDate(e.date);
     li.querySelector('.vals').textContent = parts.join(' · ') + (e.notes ? ' · 📝' : '');
     li.addEventListener('click', () => openForm(e));
     ul.appendChild(li);
-  }
+  });
 
   // Summary: latest weight and change since first measurement.
   const withW = entries.filter(e => e.weight);

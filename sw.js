@@ -1,6 +1,6 @@
 // Bump this version whenever you change any file, so phones pick up the update.
-const CACHE = 'glietje-v1';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'glietje-v2';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'cats.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
